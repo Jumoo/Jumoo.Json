@@ -3,6 +3,16 @@
 Notable changes to `Jumoo.Json`. This library ships one branch per Umbraco major
 (`v19/main`, `v18/main`, `v17/main`, …), so versions track the Umbraco major they target.
 
+## 19.0.0
+
+First stable release for Umbraco 19. Includes everything in 18.0.4.
+
+### Changed
+
+- Targets `net11.0` and Umbraco 19.0.0.
+- Covers the 19 prereleases (19.0.0-beta1 to 19.0.0-rc2), including the lower-allocation
+  `TryConvertToJsonNode(object)` and `TryParseToJsonNode(object)`.
+
 ## 19.0.0-rc2
 
 ### Changed
