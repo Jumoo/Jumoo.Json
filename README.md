@@ -1,5 +1,8 @@
 # Jumoo.Json
 
+[![Jumoo.Json versions](https://releases.jumoo.co.uk/badges/versions/Jumoo.Json.svg)](https://releases.jumoo.co.uk/package.html?name=Jumoo.Json)
+[![Jumoo.Json downloads](https://releases.jumoo.co.uk/badges/downloads/Jumoo.Json.svg)](https://www.nuget.org/packages/Jumoo.Json)
+
 A helper library for `System.Text.Json` manipulation while using Umbraco.
 
 This library helps us maintain some consistency when running with `System.Text.Json` as opposed to
