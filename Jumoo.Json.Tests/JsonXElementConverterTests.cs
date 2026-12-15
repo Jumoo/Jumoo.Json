@@ -52,5 +52,39 @@ namespace Jumoo.Json.Tests
             Assert.NotNull(restored);
             Assert.Equal(original.ToString(), restored!.ToString());
         }
+
+        [Fact]
+        public void RoundTrip_PreservesWhitespaceHandling()
+        {
+            var original = XElement.Parse("<root>\n  <child>value</child>\n  <other />\n</root>");
+
+            var json = JsonSerializer.Serialize(original, _options);
+            var restored = JsonSerializer.Deserialize<XElement>(json, _options);
+
+            Assert.NotNull(restored);
+            Assert.Equal(original.ToString(SaveOptions.DisableFormatting), restored!.ToString(SaveOptions.DisableFormatting));
+        }
+
+        [Fact]
+        public void Read_RejectsDocumentType()
+        {
+            var xmlString = "<!DOCTYPE root [<!ENTITY a \"value\">]><root>&a;</root>";
+            var json = JsonSerializer.Serialize(xmlString);
+
+            Assert.Throws<System.Xml.XmlException>(() => JsonSerializer.Deserialize<XElement>(json, _options));
+        }
+
+        [Fact]
+        public void TryDeserialize_ReturnsFalseForDocumentType()
+        {
+            var json = JsonSerializer.Serialize(new { Xml = "<!DOCTYPE root [<!ENTITY a \"value\">]><root>&a;</root>" });
+
+            Assert.False(json.TryDeserialize<XmlHolder>(out _));
+        }
+
+        private class XmlHolder
+        {
+            public XElement? Xml { get; set; }
+        }
     }
 }
