@@ -3,6 +3,17 @@
 Notable changes to `Jumoo.Json`. This library ships one branch per Umbraco major
 (`v19/main`, `v18/main`, `v17/main`, …), so versions track the Umbraco major they target.
 
+## 19.0.1
+
+Includes everything in 17.0.4.
+
+### Changed
+
+- `JsonXElementConverter` reads XML with DTD processing prohibited and no resolver. A value
+  containing a `<!DOCTYPE` now throws `XmlException` (and `TryDeserialize` returns `false`)
+  instead of having its entities expanded. Nothing this library writes contains a DOCTYPE, and
+  whitespace handling is unchanged.
+
 ## 19.0.0
 
 First stable release for Umbraco 19. Includes everything in 18.0.4.
